@@ -413,7 +413,7 @@ class VoxelMap:
                     self.col_hits[iy, ix] += 1
 
         lidarStart = to_world(np.array([LIDAR_POS]), pose3d)[0]
-        floor = world[:, 2] <= FLOOR_Z 
+        floor = world[world[:, 2] <= FLOOR_Z]
 
         for i in np.linspace(0,1,50):
             x = lidarStart[0] + i * (floor[:, 0] - lidarStart[0])
@@ -424,7 +424,7 @@ class VoxelMap:
     def occupied(self):
         """TODO: 2-D obstacle map (ny x nx, bool) from self.col_hits. Like the Lab 5 threshold:
         a few stray hits must not become obstacles."""
-        return self.col_hits >= OBST_HITS
+        return self.col_hits >= 10
 
     def top(self):
         """Height [m] of the highest 3-D map voxel (with >= 2 hits) in each cell (ny x nx), or None
